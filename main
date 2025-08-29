@@ -1,0 +1,60 @@
+#Karlie Sikorski
+#IS310 Advanced Programming
+#Programming Challenge 8
+
+class PlayerCharacter:
+    def __init__(self, health, armor_rating, attack_power):
+        self.health = health
+        self.armor_rating = armor_rating
+        self.attack_power = attack_power
+
+    def set_health(self, health):
+        if health < 1:
+            self.health = 1
+        elif health > 100:
+            self.health = 100
+        else:
+            self.health = health
+
+    def set_armor_rating(self, armor_rating):
+        if armor_rating < 1:
+            self.armor_rating = 1
+        elif armor_rating > 20:
+            self.armor_rating = 20
+        else:
+            self.armor_rating = armor_rating
+
+    def set_attack_power(self, attack_power):
+        if attack_power < 1:
+            self.attack_power = 1
+        elif attack_power > 20:
+            self.attack_power = 20
+        else:
+            self.attack_power = attack_power
+
+    def get_health(self):
+        return self.health
+
+    def get_armor_rating(self):
+        return self.armor_rating
+
+    def get_attack_power(self):
+        return self.attack_power
+
+
+def main():
+    Wizard = PlayerCharacter(100, 5, 10)
+    health = int(input("Enter Wizard's health (1-100): "))
+    armor_rating = int(input("Enter Wizard's armor rating (1-20): "))
+    attack_power = int(input("Enter Wizard's attack power (1-20): "))
+    Wizard.set_health(health)
+    Wizard.set_armor_rating(armor_rating)
+    Wizard.set_attack_power(attack_power)
+    print("Wizard's attributes:")
+    print("Health:", Wizard.get_health())
+    print("Armor Rating:", Wizard.get_armor_rating())
+    print("Attack Power:", Wizard.get_attack_power())
+
+
+if __name__ == '__main__':
+    main()
